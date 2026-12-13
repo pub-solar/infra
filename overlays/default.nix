@@ -30,10 +30,10 @@
 
                 php84 = nixpkgs-small.php84;
 
-                # want mastodon 4.6.x with themes
+                # want mastodon 5.0.x with themes
                 mastodon = prev.callPackage ./pkgs/mastodon {
                   inherit inputs;
-                  mastodon = nixpkgs-small.mastodon;
+                  mastodon = unstable.mastodon;
                   themes = {
                     tangerine = {
                       paths = [

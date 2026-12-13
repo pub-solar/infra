@@ -564,16 +564,16 @@
     "tangerine-ui": {
       "flake": false,
       "locked": {
-        "lastModified": 1784467796,
-        "narHash": "sha256-exooAB0vb1cai2lS99G3LnN2bGpHng5NlvNW7wfrYyM=",
+        "lastModified": 1797014442,
+        "narHash": "sha256-Uk9NBs/9SiTui2RwuZJVeqLTOFgxyQFoLXznVk6gtAQ=",
         "owner": "mattbirchler",
         "repo": "Tangerine-Neue-for-Mastodon",
-        "rev": "d4ae3757755e7d471541ff654582b820fdf80b3f",
+        "rev": "24dfea5f3ff7b074e03736645c55b27083f7676b",
         "type": "github"
       },
       "original": {
         "owner": "mattbirchler",
-        "ref": "2.6.5",
+        "ref": "3.0.1",
         "repo": "Tangerine-Neue-for-Mastodon",
         "type": "github"
       }
