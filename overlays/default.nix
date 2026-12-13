@@ -28,8 +28,6 @@
 
                 immich = unstable.immich;
 
-                php84 = nixpkgs-small.php84;
-
                 # want mastodon 5.0.x with themes
                 mastodon = prev.callPackage ./pkgs/mastodon {
                   inherit inputs;
