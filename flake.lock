@@ -394,6 +394,22 @@
         "url": "https://git.pub.solar/pub-solar/keycloak-theme"
       }
     },
+    "mastodon-pr-5-0-1": {
+      "locked": {
+        "lastModified": 1797140101,
+        "narHash": "sha256-br8cOm9Oud9nZmaMdDBscFegAcqBCnM/vRHm1XVRx5s=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "83723aba63d19bf93cbb8ce49e0e764362fa0502",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "refs/pull/601702/head",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "maunium-stickerpicker": {
       "flake": false,
       "locked": {
@@ -484,6 +500,7 @@
         "home-manager": "home-manager",
         "keycloak-event-listener": "keycloak-event-listener",
         "keycloak-theme-pub-solar": "keycloak-theme-pub-solar",
+        "mastodon-pr-5-0-1": "mastodon-pr-5-0-1",
         "maunium-stickerpicker": "maunium-stickerpicker",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-small": "nixpkgs-small",
@@ -564,27 +581,27 @@
     "tangerine-ui": {
       "flake": false,
       "locked": {
-        "lastModified": 1784467796,
-        "narHash": "sha256-exooAB0vb1cai2lS99G3LnN2bGpHng5NlvNW7wfrYyM=",
+        "lastModified": 1797014442,
+        "narHash": "sha256-Uk9NBs/9SiTui2RwuZJVeqLTOFgxyQFoLXznVk6gtAQ=",
         "owner": "mattbirchler",
         "repo": "Tangerine-Neue-for-Mastodon",
-        "rev": "d4ae3757755e7d471541ff654582b820fdf80b3f",
+        "rev": "24dfea5f3ff7b074e03736645c55b27083f7676b",
         "type": "github"
       },
       "original": {
         "owner": "mattbirchler",
-        "ref": "2.6.5",
+        "ref": "3.0.1",
         "repo": "Tangerine-Neue-for-Mastodon",
         "type": "github"
       }
     },
     "unstable": {
       "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "lastModified": 1796840808,
+        "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.zst?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884"
       },
       "original": {
         "type": "tarball",

@@ -11,6 +11,7 @@
               let
                 unstable = import inputs.unstable { system = prev.stdenv.hostPlatform.system; };
                 nixpkgs-small = import inputs.nixpkgs-small { system = prev.stdenv.hostPlatform.system; };
+                mastodon-pr-5-0-1 = import inputs.mastodon-pr-5-0-1 { system = prev.stdenv.hostPlatform.system; };
               in
               {
                 # Patch to always use port 443 in redirects from http -> https
@@ -28,12 +29,10 @@
 
                 immich = unstable.immich;
 
-                php84 = nixpkgs-small.php84;
-
-                # want mastodon 4.6.x with themes
+                # want mastodon 5.0.x with themes
                 mastodon = prev.callPackage ./pkgs/mastodon {
                   inherit inputs;
-                  mastodon = nixpkgs-small.mastodon;
+                  mastodon = mastodon-pr-5-0-1.mastodon;
                   themes = {
                     tangerine = {
                       paths = [
