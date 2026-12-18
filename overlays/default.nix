@@ -29,6 +29,8 @@
 
                 immich = unstable.immich;
 
+                keycloak = nixpkgs-small.keycloak;
+
                 # want mastodon 5.0.x with themes
                 mastodon = prev.callPackage ./pkgs/mastodon {
                   inherit inputs;
