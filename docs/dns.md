@@ -18,21 +18,18 @@ You will probably also need to add your external IP to the API key allow list.
 dig -4 ip @dns.toys
 ```
 
-Now, change into the terraform directory and initialize the terraform providers. To decrypt existing state,
-search for "terraform state passphrase" in the pub.solar Keepass database.
+Now, change into the terraform directory and initialize the terraform providers.
 
 ```
 cd terraform
-export TF_VAR_state_passphrase=$(secret-tool lookup pub.solar terraform-state-passphrase-dns)
 
-alias tofu="terraform-backend-git --access-logs --tf tofu git terraform"
 tofu init
 ```
 
-Make your changes, e.g. in `dns.tf`.
+Make your changes, e.g. in `pub.solar.tf`.
 
 ```
-$EDITOR dns.tf
+$EDITOR pub.solar.tf lunar.page.tf
 ```
 
 Plan your changes using:
@@ -48,11 +45,6 @@ tofu apply "pub-solar-infra.plan"
 ```
 
 ### Useful links
-
-We use terraform-backend-git remote backend with opentofu state encryption for collaboration.
-
-- https://github.com/plumber-cd/terraform-backend-git
-- https://opentofu.org/docs/language/state/encryption
 
 Hosting.de Terraform provider docs:
 
