@@ -6,7 +6,7 @@
   ...
 }:
 {
-  services.journald.extraConfig = ''
-    MaxRetentionSec=3day
-  '';
+  services.journald.settings.Journal = {
+    MaxRetentionSec = "3day";
+	};
 }

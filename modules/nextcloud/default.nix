@@ -20,10 +20,6 @@ in
       inherit (lib) mkOption types;
     in
     {
-      adminPasswordFile = mkOption {
-        description = "File that holds the initial admin user password";
-        type = types.str;
-      };
       secretsFile = mkOption {
         description = "File that holds the nextcloud secrets";
         type = types.str;
@@ -135,8 +131,6 @@ in
       };
 
       config = {
-        adminuser = "admin";
-        adminpassFile = config.pub-solar-os.nextcloud.adminPasswordFile;
         dbuser = "nextcloud";
         dbtype = "pgsql";
         dbname = "nextcloud";

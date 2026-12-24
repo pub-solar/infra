@@ -90,7 +90,7 @@
           self.nixosModules.prometheus-exporters
           self.nixosModules.alloy
 
-          self.inputs.simple-nixos-mailserver.nixosModule
+          self.inputs.simple-nixos-mailserver.nixosModule.mailserver
         ];
       };
 

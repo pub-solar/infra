@@ -5,12 +5,12 @@
   ...
 }:
 let
-  cfg = config.services.gitea-actions-runner;
+  cfg = config.services.forgejo-runner;
 in
 {
 
   config = lib.mkIf (cfg.instances != { }) {
-    # Label configuration on gitea-actions-runner instance requires either docker or podman
+    # Label configuration on forgejo-runner instance requires either docker or podman
     virtualisation.docker = {
       enable = true;
       package = pkgs.docker_29;
@@ -63,9 +63,5 @@ in
         ];
       };
     }) cfg.instances;
-
-    services.gitea-actions-runner = {
-      package = pkgs.forgejo-runner;
-    };
   };
 }

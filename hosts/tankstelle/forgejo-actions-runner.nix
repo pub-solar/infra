@@ -16,12 +16,12 @@
   # forgejo actions runner
   # https://forgejo.org/docs/latest/admin/actions/
   # https://docs.gitea.com/usage/actions/quickstart
-  services.gitea-actions-runner.instances = {
+  services.forgejo-runner.instances = {
     tankstelle = {
       enable = true;
       url = "https://git.pub.solar";
-      name = config.networking.hostName;
-      tokenFile = config.age.secrets.tankstelle-forgejo-actions-runner-token.path;
+      secrets.server.connections.default.token_url = config.age.secrets.tankstelle-forgejo-actions-runner-token.path;
+      settings.server.connections.default.uuid = "";
       labels = [
         "self-hosted:host"
       ];
@@ -29,8 +29,8 @@
     tankstellezwei = {
       enable = true;
       url = "https://git.pub.solar";
-      name = "tankstellezwei";
-      tokenFile = config.age.secrets.tankstellezwei-forgejo-actions-runner-token.path;
+      secrets.server.connections.default.token_url = config.age.secrets.tankstellezwei-forgejo-actions-runner-token.path;
+      settings.server.connections.default.uuid = "";
       labels = [
         "self-hosted:host"
       ];

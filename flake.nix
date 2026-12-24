@@ -1,7 +1,7 @@
 {
   inputs = {
     # Track channels with commits tested and built by hydra
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
 
     unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     unstable-small.url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst";
@@ -9,13 +9,15 @@
     fork.url = "github:teutat3s/nixpkgs/init-matrix-authentication-service-module-0.13.0";
     codeberg-pages.url = "github:nixos/nixpkgs/refs/pull/395725/head";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     deploy-rs.url = "github:serokell/deploy-rs";
     deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
+    flake-utils.url = "github:numtide/flake-utils";
+    deploy-rs.inputs.utils.follows = "flake-utils";
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
@@ -25,6 +27,7 @@
 
     keycloak-theme-pub-solar.url = "git+https://git.pub.solar/pub-solar/keycloak-theme?ref=main";
     keycloak-theme-pub-solar.inputs.nixpkgs.follows = "nixpkgs";
+    keycloak-theme-pub-solar.inputs.flake-utils.follows = "flake-utils";
 
     keycloak-event-listener.url = "git+https://git.pub.solar/pub-solar/keycloak-event-listener?ref=main";
     keycloak-event-listener.inputs.nixpkgs.follows = "unstable";
@@ -40,7 +43,7 @@
     element-stickers.inputs.maunium-stickerpicker.follows = "maunium-stickerpicker";
     element-stickers.inputs.nixpkgs.follows = "nixpkgs";
 
-    simple-nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+    simple-nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
     simple-nixos-mailserver.inputs.nixpkgs.follows = "nixpkgs";
 
     # NOTE: The ref needs to be compatible with mastodon version we have.
@@ -117,14 +120,13 @@
           devShells.default = pkgs.mkShell {
             buildInputs = with pkgs; [
               deploy-rs
-              inputs.unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.lixPackageSets.latest.nix-fast-build
+              lixPackageSets.latest.nix-fast-build
               agenix
               age-plugin-yubikey
               cachix
               editorconfig-checker
               nix-diff
-              # Commented out until https://tracker.nixos.c3d2.de/?pr=540892 reaches nixos-26.05
-              # prettier
+              prettier
               nvfetcher
               shellcheck
               shfmt
@@ -144,7 +146,7 @@
 
           devShells.ci = pkgs.mkShell { buildInputs = with pkgs; [ nodejs ]; };
 
-          formatter = pkgs.nixfmt-rfc-style;
+          formatter = pkgs.nixfmt;
         };
 
       flake = {

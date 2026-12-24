@@ -166,7 +166,7 @@ in
 
       # See https://forgejo.org/docs/latest/admin/actions/
       actions = {
-        ENABLED = true;
+        ENABLED = false;
         # In an actions workflow, when uses: does not specify an absolute URL,
         # the value of DEFAULT_ACTIONS_URL is prepended to it.
         DEFAULT_ACTIONS_URL = "https://code.forgejo.org";
